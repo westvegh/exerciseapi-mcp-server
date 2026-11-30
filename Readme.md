@@ -1,6 +1,6 @@
 # @exerciseapi/mcp-server
 
-> Official MCP server for [exerciseapi.dev](https://exerciseapi.dev) — give your AI coding agent direct access to 2,198+ vetted exercises across 12 categories.
+> Official MCP server for [exerciseapi.dev](https://exerciseapi.dev?utm_source=mcp-readme). Search a library of 2,200 exercises across 12 categories from your AI coding agent.
 
 [![npm version](https://img.shields.io/npm/v/@exerciseapi/mcp-server.svg)](https://www.npmjs.com/package/@exerciseapi/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -14,13 +14,13 @@ LLMs hallucinate exercise instructions. They invent muscle groups. They mix up f
 
 This server gives your agent access to:
 
-- **2,198+ exercises** across strength, calisthenics, yoga, pilates, mobility, physical therapy, plyometrics, stretching, and more
-- **Real anatomical muscle data** — primary and secondary, specific muscles not just "chest" or "legs"
-- **Form tips and safety notes** written by humans, not generated
-- **Equipment, difficulty, and category filters** so the agent can build accurate workouts
-- **Demonstration videos** for a growing subset of exercises (and counting)
+- **12 categories** including strength, yoga, mobility, physical therapy, calisthenics, plyometrics, stretching, Pilates, conditioning, Olympic weightlifting, powerlifting, and strongman.
+- **Muscle data** with anatomical names such as `vastus lateralis`. Every exercise lists its primary muscles. Records also include secondary muscle data.
+- **Form tips, common mistakes, and safety notes** for every exercise.
+- **Search filters** for category, muscle, equipment, and difficulty.
+- **Demo videos** for 333 of the 2,200 exercises. The rest return an empty `videos` array.
 
-It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs). All filtering and search runs server-side — the MCP layer just makes it callable as tools.
+It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs?utm_source=mcp-readme). All filtering and search runs server-side — the MCP layer just makes it callable as tools.
 
 ## Install
 
@@ -90,32 +90,27 @@ This server exposes six tools:
 
 | Tool | What it does |
 |---|---|
-| `search_exercises` | Search the library by name, category, muscle, equipment, or difficulty. Returns up to 100 exercises. |
+| `search_exercises` | Search by name or filter by category, muscle, equipment, or difficulty. Each request returns up to 20 results on Free, 50 on Starter, or 100 on Pro and Business. |
 | `get_exercise` | Fetch full details for a single exercise by ID — instructions, form tips, safety notes, variations, video. |
 | `list_categories` | List all 12 exercise categories with counts. |
 | `list_muscles` | List anatomical muscles available as filters. |
 | `list_equipment` | List equipment types available as filters. |
 | `get_stats` | Library-wide stats: total count, breakdown by category, video coverage. |
 
-The full tool reference is in [the MCP docs page](https://exerciseapi.dev/docs/mcp).
+The full tool reference is in [the MCP docs page](https://exerciseapi.dev/docs/mcp?utm_source=mcp-readme).
 
-## Why exerciseapi.dev?
+## API access and plan limits
 
-| | exerciseapi.dev | ExerciseDB | free-exercise-db | API Ninjas |
-|---|---|---|---|---|
-| **Exercise count** | 2,198 (10,000+ target) | ~1,300 | ~800 | ~3,000 |
-| **Categories** | 12 (strength, yoga, PT, mobility, pilates, etc.) | Strength only | Strength only | 7 types |
-| **Search keywords** | ✅ 5–10 per exercise | ❌ | ❌ | ❌ |
-| **Form tips** | ✅ 3–4 per exercise | ❌ | ❌ | ❌ |
-| **Safety notes** | ✅ Detailed | ❌ | ❌ | Basic |
-| **Specific anatomical muscles** | ✅ | ✅ | ❌ | ❌ |
-| **Variations** | ✅ 3–5 per exercise | ❌ | ❌ | ❌ |
-| **Demonstration videos** | ✅ Growing | ✅ GIFs | ❌ | ❌ |
-| **MCP server** | ✅ This package | ❌ | ❌ | ❌ |
-| **Free tier** | 100 req/day | None | N/A (static) | 100 req/mo |
-| **Paid tier starts at** | $5/mo | $10/mo | — | $10/mo |
+The REST API, docs, and `llms.txt` share one source. The docs describe the same exercise data you get through the MCP tools.
 
-Built specifically for developers using AI coding agents. The schema, the tool descriptions, the docs format — all designed so an LLM can pick this up and use it correctly the first time.
+| Plan | Requests per day | Max results per search |
+| --- | ---: | ---: |
+| Free | 100 | 20 |
+| Starter | 1,000 | 50 |
+| Pro | 10,000 | 100 |
+| Business | 100,000 | 100 |
+
+The Free plan requires no credit card and gives you access to the first 500 results.
 
 ## Configuration
 
@@ -140,7 +135,7 @@ You forgot to add the key to your MCP client config, or you didn't restart the c
 The key was rejected. Generate a new one at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard) and update your config.
 
 **"Daily quota reached"**
-You've hit the free tier's 100 req/day limit. Either wait until tomorrow (resets at midnight UTC) or upgrade at [exerciseapi.dev/pricing](https://exerciseapi.dev/pricing).
+You've reached the Free plan's limit of 100 requests per day. Wait until the limit resets at midnight UTC, or [upgrade your plan](https://exerciseapi.dev/?utm_source=mcp-readme#pricing).
 
 **The agent isn't using the tools**
 Two common causes: (1) the server didn't start — check your client's MCP server logs, usually in the developer console or a log file. (2) The agent doesn't think the tools are relevant. Try asking more explicitly: "Use the exerciseapi tools to find me…"
@@ -150,9 +145,9 @@ Two common causes: (1) the server didn't start — check your client's MCP serve
 
 ## Direct API access (no MCP)
 
-If you'd rather hit the REST API directly instead of using MCP — for example, you're building a server-side integration or you're not on a supported MCP client — see [exerciseapi.dev/docs](https://exerciseapi.dev/docs). The same API key works for both.
+If you'd rather hit the REST API directly instead of using MCP — for example, you're building a server-side integration or you're not on a supported MCP client — see [exerciseapi.dev/docs](https://exerciseapi.dev/docs?utm_source=mcp-readme). The same API key works for both.
 
-There's also a [universal copy-paste prompt on the landing page](https://exerciseapi.dev) you can drop into any AI coding tool to get a working integration in one shot, no MCP required.
+There's also a [universal copy-paste prompt on the landing page](https://exerciseapi.dev?utm_source=mcp-readme) you can drop into any AI coding tool to get a working integration in one shot, no MCP required.
 
 ## Contributing
 
