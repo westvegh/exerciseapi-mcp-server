@@ -89,7 +89,7 @@ In Zed, add the `exerciseapi` entry under `context_servers` in `settings.json`.
 
 ### 3. Restart your agent
 
-Restart your MCP client so it picks up the new server. You're done.
+Restart your MCP client to load the new server. You're done.
 
 ## Try it
 
@@ -152,7 +152,7 @@ The Free plan requires no credit card and gives you access to the first 500 resu
 ## Troubleshooting
 
 **"EXERCISEAPI_KEY environment variable not set"**
-You forgot to add the key to your MCP client config, or you didn't restart the client after adding it. Double-check the key in your config file and restart.
+You forgot to add the key to your MCP client config, or you didn't restart the client after adding it. Check that `EXERCISEAPI_KEY` is set to your API key in your config file, then restart your client.
 
 **"API key is invalid"**
 The key was rejected. Generate a new one at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard) and update your config.
