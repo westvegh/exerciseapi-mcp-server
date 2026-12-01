@@ -28,7 +28,17 @@ describe("tool descriptions: facts match the API", () => {
     expect(readme).toContain("2,200 exercises across 12 categories");
   });
 
+  it("no tool description or README makes the unsourced 'vetted' claim", () => {
+    const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
+    for (const text of [SEARCH_EXERCISES_DESCRIPTION, GET_EXERCISE_DESCRIPTION, readme]) {
+      expect(text).not.toMatch(/vetted/i);
+    }
+  });
+
   it("get_exercise does not imply every exercise has a video", () => {
     expect(GET_EXERCISE_DESCRIPTION).toContain("demonstration video (when available)");
+    expect(SEARCH_EXERCISES_DESCRIPTION).toContain("(when available) demonstration videos");
+    const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
+    expect(readme).toContain("variations, video (when available). |");
   });
 });
