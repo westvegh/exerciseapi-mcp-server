@@ -1,6 +1,6 @@
 {
   "name": "@exerciseapi/mcp-server",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpName": "io.github.westvegh/exerciseapi",
   "description": "Official MCP server for exerciseapi.dev. Search a library of 2,200 exercises across 12 categories from your AI coding agent.",
   "type": "module",
