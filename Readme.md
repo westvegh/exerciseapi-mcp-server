@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue.svg)](https://modelcontextprotocol.io)
 
-Building a fitness, workout, training, rehab, or wellness app with Claude Code, Cursor, Windsurf, or Cline? Stop asking your agent to make up exercise data. Install this MCP server and your agent gets six tools that pull real, structured exercises directly from the exerciseapi.dev library.
+Building a fitness, workout, training, rehab, or wellness app with Claude Code, Claude Desktop, Cursor, Codex, Windsurf, Cline, or Zed? Stop asking your agent to make up exercise data. Install this MCP server and your agent gets six tools that pull real, structured exercises directly from the exerciseapi.dev library.
 
 ## Why this exists
 
@@ -30,7 +30,17 @@ Sign up at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard). The f
 
 ### 2. Add to your MCP client
 
-**Claude Desktop / Claude Code** — add to `~/.config/claude/claude_desktop_config.json` (or your project's `.mcp.json`):
+Open your client's MCP config file:
+
+- **Claude Desktop (macOS):** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Claude Desktop (Windows):** `%APPDATA%\Claude\claude_desktop_config.json`
+- **Claude Code:** `.mcp.json` at the root of your project
+- **Cursor:** `.cursor/mcp.json` at the root of your project
+- **Codex:** `~/.codex/config.toml`
+- **Zed:** your Zed `settings.json`
+- **Windsurf, Cline:** see your client's MCP config docs
+
+For Claude Desktop, Claude Code and Cursor, paste the whole snippet only if your file is new or empty. If your file has an `mcpServers` block, add the `exerciseapi` entry inside it. Otherwise, add the `mcpServers` block with its `exerciseapi` entry inside the file's top-level object.
 
 ```json
 {
@@ -46,11 +56,26 @@ Sign up at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard). The f
 }
 ```
 
-**Cursor** — add to `.cursor/mcp.json` in your project:
+For Codex, paste the TOML block at the end of `config.toml`, or run the command below the block to add the entry for you.
+
+```toml
+[mcp_servers.exerciseapi]
+command = "npx"
+args = ["-y", "@exerciseapi/mcp-server"]
+
+[mcp_servers.exerciseapi.env]
+EXERCISEAPI_KEY = "exlib_your_key_here"
+```
+
+```bash
+codex mcp add exerciseapi --env EXERCISEAPI_KEY=exlib_your_key_here -- npx -y @exerciseapi/mcp-server
+```
+
+In Zed, add the `exerciseapi` entry under `context_servers` in `settings.json`.
 
 ```json
 {
-  "mcpServers": {
+  "context_servers": {
     "exerciseapi": {
       "command": "npx",
       "args": ["-y", "@exerciseapi/mcp-server"],
@@ -61,12 +86,10 @@ Sign up at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard). The f
   }
 }
 ```
-
-**Windsurf, Cline, Zed** — same shape, paste into your client's MCP config.
 
 ### 3. Restart your agent
 
-Restart Claude Desktop / Cursor / Windsurf so it picks up the new server. You're done.
+Restart your MCP client to load the new server. You're done.
 
 ## Try it
 
@@ -129,7 +152,7 @@ The Free plan requires no credit card and gives you access to the first 500 resu
 ## Troubleshooting
 
 **"EXERCISEAPI_KEY environment variable not set"**
-You forgot to add the key to your MCP client config, or you didn't restart the client after adding it. Double-check the JSON in your config file and restart.
+You forgot to add the key to your MCP client config, or you didn't restart the client after adding it. Check that `EXERCISEAPI_KEY` is set to your API key in your config file, then restart your client.
 
 **"API key is invalid"**
 The key was rejected. Generate a new one at [exerciseapi.dev/dashboard](https://exerciseapi.dev/dashboard) and update your config.
