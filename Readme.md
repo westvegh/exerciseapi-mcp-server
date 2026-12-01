@@ -114,7 +114,7 @@ This server exposes six tools:
 | Tool | What it does |
 |---|---|
 | `search_exercises` | Search by name or filter by category, muscle, equipment, or difficulty. Each request returns up to 20 results on Free, 50 on Starter, or 100 on Pro and Business. |
-| `get_exercise` | Fetch full details for a single exercise by ID — instructions, form tips, safety notes, variations, video. |
+| `get_exercise` | Fetch full details for a single exercise by ID — instructions, form tips, safety notes, variations, video (when available). |
 | `list_categories` | List all 12 exercise categories with counts. |
 | `list_muscles` | List anatomical muscles available as filters. |
 | `list_equipment` | List equipment types available as filters. |
