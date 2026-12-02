@@ -38,9 +38,10 @@ Open your client's MCP config file:
 - **Cursor:** `.cursor/mcp.json` at the root of your project
 - **Codex:** `~/.codex/config.toml`
 - **Zed:** your Zed `settings.json`
-- **Windsurf, Cline:** see your client's MCP config docs
+- **Windsurf:** `mcp_config.json`. In Cascade's MCP menu, click Open MCP config file.
+- **Cline:** `cline_mcp_settings.json`. In the Cline panel, click the MCP Servers icon, open the Configure tab, then click Configure MCP Servers.
 
-For Claude Desktop, Claude Code and Cursor, paste the whole snippet only if your file is new or empty. If your file has an `mcpServers` block, add the `exerciseapi` entry inside it. Otherwise, add the `mcpServers` block with its `exerciseapi` entry inside the file's top-level object.
+For Claude Desktop, Claude Code, Cursor, Windsurf and Cline, paste the whole snippet only if your file is new or empty. If your file has an `mcpServers` block, add the `exerciseapi` entry inside it. Otherwise, add the `mcpServers` block with its `exerciseapi` entry inside the file's top-level object.
 
 ```json
 {
