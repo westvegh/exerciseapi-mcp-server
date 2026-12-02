@@ -3,7 +3,7 @@ import type { ExerciseApiClient } from "../client.js";
 import type { TtlCache } from "../cache.js";
 import type { ToolResult } from "../types.js";
 
-export const LIST_MUSCLES_DESCRIPTION = `List all anatomical muscles that can be used as filters in search_exercises. Use this when the user asks "what muscles can I target?" or when you need to validate a muscle name before filtering. Returns muscles grouped by display group (e.g., "chest" → ["pectoralis major", "pectoralis minor"]).`;
+export const LIST_MUSCLES_DESCRIPTION = `Lists muscle names by display group. Both muscle names and display group names work as filters in search_exercises. The chest display group contains 'pectoralis major sternal head', 'pectoralis major clavicular head', and 'pectoralis minor'.`;
 
 export function registerListMuscles(
   server: McpServer,

@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { SEARCH_EXERCISES_DESCRIPTION } from "../src/tools/search-exercises.js";
 import { GET_EXERCISE_DESCRIPTION } from "../src/tools/get-exercise.js";
+import { inputSchema } from "../src/tools/search-exercises.js";
+import { LIST_EQUIPMENT_DESCRIPTION } from "../src/tools/list-equipment.js";
+import { LIST_MUSCLES_DESCRIPTION } from "../src/tools/list-muscles.js";
 
 // Tool descriptions are read by every MCP client and copied by directories
 // (Glama lists them). Facts must match the API and the README plan table.
@@ -40,5 +43,67 @@ describe("tool descriptions: facts match the API", () => {
     expect(SEARCH_EXERCISES_DESCRIPTION).toContain("(when available) demonstration videos");
     const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
     expect(readme).toContain("variations, video (when available). |");
+  });
+
+  // The API matches equipment exactly (e.equipment = any(filter_equipment),
+  // migration 031) and stores "body only"; "bodyweight" returns nothing.
+  it("search_exercises equipment example uses a stored value, not 'bodyweight'", () => {
+    const text = inputSchema.shape.equipment.description ?? "";
+    expect(text).not.toContain("'bodyweight'");
+    expect(text).toContain("'body only'");
+    expect(text).toMatch(/exactly/);
+  });
+
+  // Pullups, Chin-Up and Bench Dips are stored as "body only", so the value
+  // does not promise "no equipment" (prod, 2026-12-02).
+  it("search_exercises does not promise that 'body only' needs no equipment", () => {
+    const text = inputSchema.shape.equipment.description ?? "";
+    expect(text).not.toMatch(/'body only' for no equipment/);
+    expect(text).toContain("check each returned exercise before saying it needs no equipment");
+  });
+
+  // Some /v1/equipment names (bench, ab wheel) match no exercise.
+  it("search_exercises says a listed equipment name can return no exercises", () => {
+    const text = inputSchema.shape.equipment.description ?? "";
+    expect(text).toContain("A listed name can return no exercises");
+  });
+
+  // ?muscle= matches primary_muscles only (migration 031:
+  // e.primary_muscles ?| filter_muscle).
+  it("search_exercises muscle filter says primary muscles only", () => {
+    const text = inputSchema.shape.muscle.description ?? "";
+    expect(text).not.toMatch(/primary or secondary/i);
+    expect(text).toContain("Matches primary muscles only");
+  });
+
+  // Search vector: name, keywords, primary muscles, equipment.
+  it("search_exercises query names the four searched fields", () => {
+    const text = inputSchema.shape.query.description ?? "";
+    expect(text).toContain("names, keywords, primary muscles and equipment");
+  });
+
+  // One stored main item per exercise: dumbbell chest presses also need a
+  // bench, so every value needs a check, and an empty result must not drop
+  // the user's equipment limit.
+  it("search_exercises tells agents to check for additional equipment", () => {
+    const text = inputSchema.shape.equipment.description ?? "";
+    expect(text).toContain("Check each exercise for additional equipment");
+    expect(text).not.toContain("omit the filter");
+  });
+
+  it("list_equipment does not promise that a listed name has exercises", () => {
+    expect(LIST_EQUIPMENT_DESCRIPTION).not.toMatch(/what's available/i);
+    expect(LIST_EQUIPMENT_DESCRIPTION).toContain("Use search_exercises to find out");
+  });
+
+  // "pectoralis major" alone is not stored (0 records on 2026-12-02).
+  it("list_muscles example uses stored muscle names", () => {
+    expect(LIST_MUSCLES_DESCRIPTION).toContain("pectoralis major sternal head");
+    expect(LIST_MUSCLES_DESCRIPTION).not.toMatch(/pectoralis major['"]/);
+  });
+
+  it("README example does not call bench exercises dumbbell-only", () => {
+    const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
+    expect(readme).not.toContain("with just dumbbells, ");
   });
 });
