@@ -96,7 +96,7 @@ Restart your MCP client to load the new server. You're done.
 
 After install, ask your agent something like:
 
-> Find me five chest exercises I can do with just dumbbells, intermediate level. For each one, show me the form tips.
+> Find me five chest exercises I can do with just dumbbells and a bench, intermediate level. For each one, show me the form tips.
 
 Your agent will call `search_exercises` with the right filters, get real data back, and respond with accurate, library-sourced exercises. No hallucination.
 

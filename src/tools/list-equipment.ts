@@ -3,7 +3,7 @@ import type { ExerciseApiClient } from "../client.js";
 import type { TtlCache } from "../cache.js";
 import type { ToolResult } from "../types.js";
 
-export const LIST_EQUIPMENT_DESCRIPTION = `List all equipment types valid as filters in search_exercises. Use this when the user wants to know what's available for a specific piece of equipment they have, or to validate an equipment name before filtering.`;
+export const LIST_EQUIPMENT_DESCRIPTION = `Lists valid equipment names for search_exercises. Use search_exercises to find out whether a name matches any exercises.`;
 
 export function registerListEquipment(
   server: McpServer,
