@@ -9,7 +9,7 @@ export const inputSchema = z.object({
     .string()
     .optional()
     .describe(
-      "Free-text search across exercise name, keywords, primary muscles and equipment. Examples: 'bench press', 'chest', 'squat variation'. Optional — omit to filter by other params only.",
+      "Search exercise names, keywords, primary muscles and equipment with free text, such as 'bench press' or 'chest'. Omit this parameter to use filters alone.",
     ),
   category: z
     .enum([
@@ -32,13 +32,13 @@ export const inputSchema = z.object({
     .string()
     .optional()
     .describe(
-      "Filter by primary muscle: a muscle group such as 'chest' or 'glutes' (expanded to its anatomical muscles), or an anatomical muscle name. Matches primary muscles only, not secondary ones. Use list_muscles to see all valid values. Optional.",
+      "Matches primary muscles only. A group name such as 'chest' or 'glutes' expands to its anatomical muscles. Any other value is treated as an anatomical muscle name. Use list_muscles for valid values. Optional.",
     ),
   equipment: z
     .string()
     .optional()
     .describe(
-      "Filter by equipment, exact stored value (e.g., 'barbell', 'dumbbell', 'kettlebell', or 'body only' for no equipment). An unknown value returns no exercises, so use list_equipment for valid values. Optional.",
+      "Optional. Matches the stored main equipment name exactly, including case. Use list_equipment for valid names. Check each exercise for additional equipment the user may need, such as a bench for a dumbbell exercise. For 'body only', check each returned exercise before saying it needs no equipment. A listed name can return no exercises. If the search is empty, report no matches or try another name for equipment the user has.",
     ),
   difficulty: z
     .enum(["beginner", "intermediate", "advanced"])
