@@ -173,6 +173,18 @@ If you'd rather hit the REST API directly instead of using MCP — for example, 
 
 There's also a [universal copy-paste prompt on the landing page](https://exerciseapi.dev?utm_source=mcp-readme) you can drop into any AI coding tool to get a working integration in one shot, no MCP required.
 
+## Guides
+
+Pick the guide that matches your question about using exercise data in your app:
+
+- [How do I give Claude Code, Cursor or Codex an exercise library for my app?](https://exerciseapi.dev/guides/give-coding-agent-exercise-library?utm_source=mcp-readme)
+- [What makes an exercise API work well with AI coding tools?](https://exerciseapi.dev/guides/exercise-api-for-ai-coding-tools?utm_source=mcp-readme)
+- [Where do I get exercise data when I vibe code a workout app?](https://exerciseapi.dev/guides/vibe-code-workout-app-exercise-data?utm_source=mcp-readme)
+- [What exercise data should an AI workout generator use?](https://exerciseapi.dev/guides/exercise-data-for-ai-workout-generator?utm_source=mcp-readme)
+- [Is there a workout API, or do I build workouts from exercise data?](https://exerciseapi.dev/guides/is-there-a-workout-api?utm_source=mcp-readme)
+
+The full list is at [exerciseapi.dev/guides](https://exerciseapi.dev/guides?utm_source=mcp-readme).
+
 ## Contributing
 
 Issues and PRs welcome. This server is intentionally a thin wrapper — if there's logic you want to change, it probably belongs in the REST API (private repo). Open an issue first if you're not sure.
