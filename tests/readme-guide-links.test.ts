@@ -1,37 +1,38 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
-// The README is the most-copied text about exerciseapi.dev (npm, Glama,
-// mcpservers.org, socket.dev). Its guide links must point at live guide
-// slugs (registry in westvegh/exercise-api web/src/lib/guides/registry.ts)
-// and carry the README's utm_source.
-const GUIDE_SLUGS = [
-  "give-coding-agent-exercise-library",
-  "exercise-api-for-ai-coding-tools",
-  "vibe-code-workout-app-exercise-data",
-  "exercise-data-for-ai-workout-generator",
-  "is-there-a-workout-api",
+// Each guide link must pair its exact question with its own page and carry the README's tag.
+const GUIDES: [question: string, slug: string][] = [
+  ["How do I give Claude Code, Cursor or Codex an exercise library for my app?", "give-coding-agent-exercise-library"],
+  ["What makes an exercise API work well with AI coding tools?", "exercise-api-for-ai-coding-tools"],
+  ["Where do I get exercise data when I vibe code a workout app?", "vibe-code-workout-app-exercise-data"],
+  ["What exercise data should an AI workout generator use?", "exercise-data-for-ai-workout-generator"],
+  ["Is there a workout API, or do I build workouts from exercise data?", "is-there-a-workout-api"],
 ];
+const TAG = "?utm_source=mcp-readme";
 
 describe("README guide links", () => {
-  const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
-  const section = readme.split("## Guides")[1]?.split("\n## ")[0] ?? "";
+  const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const start = readme.search(/^## Guides$/m);
+  const section = start < 0 ? "" : readme.slice(start).split(/\n## /)[0];
+  const links = [...section.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((m) => [m[1], m[2]]);
 
-  it("has a Guides section before Contributing", () => {
-    expect(readme.indexOf("## Guides")).toBeGreaterThan(-1);
-    expect(readme.indexOf("## Guides")).toBeLessThan(readme.indexOf("## Contributing"));
+  it("has a visible Guides section before Contributing", () => {
+    expect(start).toBeGreaterThan(-1);
+    expect(start).toBeLessThan(readme.search(/^## Contributing$/m));
+    expect(readme).not.toContain("<!--");
   });
 
-  it("links each guide once, tagged utm_source=mcp-readme", () => {
-    for (const slug of GUIDE_SLUGS) {
-      const url = `https://exerciseapi.dev/guides/${slug}?utm_source=mcp-readme`;
-      expect(section.split(url).length - 1).toBe(1);
-    }
-    expect(section).toContain("https://exerciseapi.dev/guides?utm_source=mcp-readme");
+  it("links exactly the approved questions to their guides, then the hub", () => {
+    expect(links).toEqual([
+      ...GUIDES.map(([question, slug]) => [question, `https://exerciseapi.dev/guides/${slug}${TAG}`]),
+      ["exerciseapi.dev/guides", `https://exerciseapi.dev/guides${TAG}`],
+    ]);
   });
 
-  it("every exerciseapi.dev guide link in the section is a known slug", () => {
-    const found = [...section.matchAll(/exerciseapi\.dev\/guides\/([a-z0-9-]+)/g)].map((m) => m[1]);
-    expect(found.sort()).toEqual([...GUIDE_SLUGS].sort());
+  it("puts each guide on its own list line", () => {
+    const bullets = section.split("\n").filter((line) => line.startsWith("- "));
+    expect(bullets).toHaveLength(GUIDES.length);
+    for (const bullet of bullets) expect(bullet).toMatch(/^- \[[^\]]+\]\([^)]+\)$/);
   });
 });

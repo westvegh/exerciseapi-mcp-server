@@ -175,7 +175,7 @@ There's also a [universal copy-paste prompt on the landing page](https://exercis
 
 ## Guides
 
-Question-by-question guides on exerciseapi.dev, each checked against the live API:
+Pick the guide that matches your question about using exercise data in your app:
 
 - [How do I give Claude Code, Cursor or Codex an exercise library for my app?](https://exerciseapi.dev/guides/give-coding-agent-exercise-library?utm_source=mcp-readme)
 - [What makes an exercise API work well with AI coding tools?](https://exerciseapi.dev/guides/exercise-api-for-ai-coding-tools?utm_source=mcp-readme)
@@ -183,7 +183,7 @@ Question-by-question guides on exerciseapi.dev, each checked against the live AP
 - [What exercise data should an AI workout generator use?](https://exerciseapi.dev/guides/exercise-data-for-ai-workout-generator?utm_source=mcp-readme)
 - [Is there a workout API, or do I build workouts from exercise data?](https://exerciseapi.dev/guides/is-there-a-workout-api?utm_source=mcp-readme)
 
-All guides: [exerciseapi.dev/guides](https://exerciseapi.dev/guides?utm_source=mcp-readme).
+The full list is at [exerciseapi.dev/guides](https://exerciseapi.dev/guides?utm_source=mcp-readme).
 
 ## Contributing
 
