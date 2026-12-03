@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 // The README is what AI answers and MCP directories quote. Its per-client
-// config steps use the same words as exerciseapi.dev/docs/mcp (Codex, 2026-12-01),
+// config steps use the same words as exerciseapi.dev/docs/mcp,
 // so the two never disagree.
 const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
 
