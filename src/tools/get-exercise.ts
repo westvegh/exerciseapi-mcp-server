@@ -15,7 +15,7 @@ export function registerGetExercise(
       id: z
         .string()
         .describe(
-          "The exercise ID, returned by search_exercises (e.g., 'Barbell_Bench_Press'). Uses Capitalized_Snake_Case.",
+          "The exercise ID, returned by search_exercises (e.g., 'Dumbbell_Bench_Press'). Uses Capitalized_Snake_Case.",
         ),
     },
     async (args) => {
