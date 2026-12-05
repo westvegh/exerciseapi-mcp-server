@@ -20,7 +20,7 @@ This server gives your agent access to:
 - **Search filters** for category, muscle, equipment, and difficulty.
 - **Demo videos** for 333 of the 2,200 exercises. The rest return an empty `videos` array.
 
-It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs?utm_source=mcp-readme). All filtering and search runs server-side — the MCP layer just makes it callable as tools.
+It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs?utm_source=mcp-readme). All filtering and search runs server-side; the MCP layer just makes it callable as tools.
 
 ## Install
 
@@ -115,7 +115,7 @@ This server exposes six tools:
 | Tool | What it does |
 |---|---|
 | `search_exercises` | Search by name or filter by category, muscle, equipment, or difficulty. Each request returns up to 20 results on Free, 50 on Starter, or 100 on Pro and Business. |
-| `get_exercise` | Fetch full details for a single exercise by ID — instructions, form tips, safety notes, variations, video (when available). |
+| `get_exercise` | Fetch full details for a single exercise by ID: instructions, form tips, safety notes, variations, video (when available). |
 | `list_categories` | List all 12 exercise categories with counts. |
 | `list_muscles` | List anatomical muscles available as filters. |
 | `list_equipment` | List equipment types available as filters. |
@@ -162,14 +162,14 @@ The key was rejected. Generate a new one at [exerciseapi.dev/dashboard](https://
 You've reached the Free plan's limit of 100 requests per day. Wait until the limit resets at midnight UTC, or [upgrade your plan](https://exerciseapi.dev/?utm_source=mcp-readme#pricing).
 
 **The agent isn't using the tools**
-Two common causes: (1) the server didn't start — check your client's MCP server logs, usually in the developer console or a log file. (2) The agent doesn't think the tools are relevant. Try asking more explicitly: "Use the exerciseapi tools to find me…"
+Two common causes: (1) the server didn't start: check your client's MCP server logs, usually in the developer console or a log file. (2) The agent doesn't think the tools are relevant. Try asking more explicitly: "Use the exerciseapi tools to find me…"
 
 **Cold start is slow on first run**
 `npx -y @exerciseapi/mcp-server` downloads the package the first time you use it. To skip the download on every restart, install globally: `npm install -g @exerciseapi/mcp-server`, then change `command` to `exerciseapi-mcp` in your config.
 
 ## Direct API access (no MCP)
 
-If you'd rather hit the REST API directly instead of using MCP — for example, you're building a server-side integration or you're not on a supported MCP client — see [exerciseapi.dev/docs](https://exerciseapi.dev/docs?utm_source=mcp-readme). The same API key works for both.
+If you'd rather hit the REST API directly instead of using MCP (for example, you're building a server-side integration or you're not on a supported MCP client), see [exerciseapi.dev/docs](https://exerciseapi.dev/docs?utm_source=mcp-readme). The same API key works for both.
 
 There's also a [universal copy-paste prompt on the landing page](https://exerciseapi.dev?utm_source=mcp-readme) you can drop into any AI coding tool to get a working integration in one shot, no MCP required.
 
@@ -188,7 +188,7 @@ The full list is at [exerciseapi.dev/guides](https://exerciseapi.dev/guides?utm_
 
 ## Contributing
 
-Issues and PRs welcome. This server is intentionally a thin wrapper — if there's logic you want to change, it probably belongs in the REST API (private repo). Open an issue first if you're not sure.
+Issues and PRs welcome. This server is intentionally a thin wrapper; if there's logic you want to change, it probably belongs in the REST API (private repo). Open an issue first if you're not sure.
 
 ## License
 
