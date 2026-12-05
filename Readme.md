@@ -177,6 +177,7 @@ There's also a [universal copy-paste prompt on the landing page](https://exercis
 
 Pick the guide that matches your question about using exercise data in your app:
 
+- [Is there an MCP server for exercise or fitness data?](https://exerciseapi.dev/guides/fitness-mcp-server-for-exercise-data?utm_source=mcp-readme)
 - [How do I give Claude Code, Cursor or Codex an exercise library for my app?](https://exerciseapi.dev/guides/give-coding-agent-exercise-library?utm_source=mcp-readme)
 - [What makes an exercise API work well with AI coding tools?](https://exerciseapi.dev/guides/exercise-api-for-ai-coding-tools?utm_source=mcp-readme)
 - [Where do I get exercise data when I vibe code a workout app?](https://exerciseapi.dev/guides/vibe-code-workout-app-exercise-data?utm_source=mcp-readme)

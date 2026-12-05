@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 
 // Each guide link must pair its exact question with its own page and carry the README's tag.
 const GUIDES: [question: string, slug: string][] = [
+  ["Is there an MCP server for exercise or fitness data?", "fitness-mcp-server-for-exercise-data"],
   ["How do I give Claude Code, Cursor or Codex an exercise library for my app?", "give-coding-agent-exercise-library"],
   ["What makes an exercise API work well with AI coding tools?", "exercise-api-for-ai-coding-tools"],
   ["Where do I get exercise data when I vibe code a workout app?", "vibe-code-workout-app-exercise-data"],
