@@ -107,3 +107,16 @@ describe("tool descriptions: facts match the API", () => {
     expect(readme).not.toContain("with just dumbbells, ");
   });
 });
+
+// Barbell_Bench_Press is not in the catalog: the live API answers NOT_FOUND
+// (exercise-api loop W23, 2026-12-02). Dumbbell_Bench_Press is a real ID.
+// The example sits inline in the get_exercise input schema, so read the source.
+describe("get_exercise id example is a real catalog ID", () => {
+  it("uses Dumbbell_Bench_Press, not the missing Barbell_Bench_Press", () => {
+    const src = readFileSync(new URL("../src/tools/get-exercise.ts", import.meta.url), "utf8");
+    expect(src).not.toMatch(/'Barbell_Bench_Press'/);
+    expect(src).toContain("(e.g., 'Dumbbell_Bench_Press')");
+    const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
+    expect(readme).not.toMatch(/\bBarbell_Bench_Press\b/);
+  });
+});
