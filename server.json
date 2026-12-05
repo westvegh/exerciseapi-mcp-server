@@ -6,12 +6,12 @@
     "url": "https://github.com/westvegh/exerciseapi-mcp-server",
     "source": "github"
   },
-  "version": "1.0.7",
+  "version": "1.0.8",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@exerciseapi/mcp-server",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "transport": {
         "type": "stdio"
       },
