@@ -5,6 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/@exerciseapi/mcp-server.svg)](https://www.npmjs.com/package/@exerciseapi/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue.svg)](https://modelcontextprotocol.io)
+[![exerciseapi-mcp-server MCP server](https://glama.ai/mcp/servers/westvegh/exerciseapi-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/westvegh/exerciseapi-mcp-server)
 
 Building a fitness, workout, training, rehab, or wellness app with Claude Code, Claude Desktop, Cursor, Codex, Windsurf, Cline, or Zed? Stop asking your agent to make up exercise data. Install this MCP server and your agent gets six tools that pull real, structured exercises directly from the exerciseapi.dev library.
 
