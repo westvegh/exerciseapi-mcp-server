@@ -19,7 +19,7 @@ This server gives your agent access to:
 - **Muscle data** with anatomical names such as `vastus lateralis`. Every exercise lists its primary muscles. Records also include secondary muscle data.
 - **Form tips, common mistakes, and safety notes** for every exercise.
 - **Search filters** for category, muscle, equipment, and difficulty.
-- **Demo videos** for 333 of the 2,200 exercises. The rest return an empty `videos` array.
+- **Demo videos** for 400 of the 2,210 exercises on paid plans. The Free plan returns clips for 15 sample exercises. The rest return an empty `videos` array.
 
 It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs?utm_source=mcp-readme). All filtering and search runs server-side; the MCP layer just makes it callable as tools.
 
