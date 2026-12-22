@@ -4,9 +4,15 @@ on:
   push:
     tags:
       - "v*"
+  # A manual run skips npm and sends the version in server.json to the MCP
+  # Registry. Use it when npm already has the version and the registry does not.
+  workflow_dispatch:
+
+permissions: {}
 
 jobs:
   publish:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -25,3 +31,51 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm publish --provenance --access public
+
+  registry:
+    needs: publish
+    # needs.publish is skipped on a manual run, so the condition says when to go on.
+    if: >-
+      !cancelled() &&
+      (needs.publish.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl -fsSL -o "$archive" "$base/$archive"
+          curl -fsSL -o "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+      # The registry reads the npm package, and a new version can take a minute to appear.
+      - name: Wait for the npm version in server.json
+        run: |
+          set -euo pipefail
+          name=$(jq -er '.packages[0].identifier' server.json)
+          version=$(jq -er '.packages[0].version' server.json)
+          for _ in $(seq 1 40); do
+            if curl -fsS -o /dev/null "https://registry.npmjs.org/${name/\//%2F}/${version}"; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "npm does not have ${name}@${version}" >&2
+          exit 1
+      # Log in after the wait, because the registry token is short-lived.
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
