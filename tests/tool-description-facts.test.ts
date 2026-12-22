@@ -12,7 +12,7 @@ describe("tool descriptions: facts match the API", () => {
   it("search_exercises states the per-plan result cap, not a flat 100", () => {
     expect(SEARCH_EXERCISES_DESCRIPTION).not.toContain("Returns up to 100 exercises per call.");
     expect(SEARCH_EXERCISES_DESCRIPTION).toContain(
-      "Returns up to 20 exercises per call on the Free plan, 50 on Starter, and 100 on Pro and Business.",
+      "Returns up to 20 exercises per call on the Free plan, 50 on Starter, and 100 on Pro, Business and the App license.",
     );
   });
 
@@ -20,8 +20,16 @@ describe("tool descriptions: facts match the API", () => {
     const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
     expect(readme).toMatch(/\| Free \| 100 \| 20 \|/);
     expect(readme).toMatch(/\| Starter \| 1,000 \| 50 \|/);
+    expect(readme).toMatch(/\| App license \| 1,000 \| 100 \|/);
     expect(readme).toMatch(/\| Pro \| 10,000 \| 100 \|/);
     expect(readme).toMatch(/\| Business \| 100,000 \| 100 \|/);
+  });
+
+  // New Free accounts: maxDepth 100 (exercise-api api/src/routes/exercises.ts).
+  it("README states the Free depth limit as 100 results per query, not 500", () => {
+    const readme = readFileSync(new URL("../Readme.md", import.meta.url), "utf8");
+    expect(readme).not.toMatch(/first 500/);
+    expect(readme).toContain("the first 100 results of each query");
   });
 
   it("search_exercises uses the README exercise count, not the old 2,198+", () => {
