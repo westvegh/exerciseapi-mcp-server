@@ -19,7 +19,7 @@ This server gives your agent access to:
 - **Muscle data** with anatomical names such as `vastus lateralis`. Every exercise lists its primary muscles. Records also include secondary muscle data.
 - **Form tips, common mistakes, and safety notes** for every exercise.
 - **Search filters** for category, muscle, equipment, and difficulty.
-- **Demo videos** for 469 of the 2,210 exercises. Paid plans return all 469, while the Free plan returns clips for only 15 sample exercises. Exercises without a video, or outside those 15 on Free, return an empty `videos` array.
+- **Demo videos** for 469 of the 2,210 exercises. Paid plans and the App license return all 469, while the Free plan returns clips for only 15 sample exercises. Exercises without a video, or outside those 15 on Free, return an empty `videos` array.
 
 It's a thin wrapper around the [exerciseapi.dev REST API](https://exerciseapi.dev/docs?utm_source=mcp-readme). All filtering and search runs server-side; the MCP layer just makes it callable as tools.
 
@@ -115,7 +115,7 @@ This server exposes six tools:
 
 | Tool | What it does |
 |---|---|
-| `search_exercises` | Search by name or filter by category, muscle, equipment, or difficulty. Each request returns up to 20 results on Free, 50 on Starter, or 100 on Pro and Business. |
+| `search_exercises` | Search by name or filter by category, muscle, equipment, or difficulty. Each request returns up to 20 results on Free, or 100 on Pro, Business and the App license. |
 | `get_exercise` | Fetch full details for a single exercise by ID: instructions, form tips, safety notes, variations, video (when available). |
 | `list_categories` | List all 12 exercise categories with counts. |
 | `list_muscles` | List anatomical muscles available as filters. |
@@ -131,11 +131,13 @@ The REST API, docs, and `llms.txt` share one source. The docs describe the same 
 | Plan | Requests per day | Max results per search |
 | --- | ---: | ---: |
 | Free | 100 | 20 |
-| Starter | 1,000 | 50 |
+| App license | 1,000 | 100 |
 | Pro | 10,000 | 100 |
 | Business | 100,000 | 100 |
 
-The Free plan requires no credit card and gives you access to the first 500 results.
+The Free plan requires no credit card and is for non-commercial testing. It gives you the first 100 results of each query and up to 200 different exercises in 30 days.
+
+The App license is one payment of $199 for one commercial app. Pro and Business are monthly plans. See [pricing](https://exerciseapi.dev/?utm_source=mcp-readme#pricing).
 
 ## Configuration
 
